@@ -1,0 +1,110 @@
+[
+  {
+    "fixture_id": "nsmi_01_healthy_h100_training",
+    "source_doc_url": "https://docs.nvidia.com/deploy/nvidia-smi/index.html",
+    "source_type": "nvidia_smi_reference",
+    "title": "Healthy H100 SXM5 under active training compute",
+    "expected_status": "healthy",
+    "expected_flags": [],
+    "raw_output": "GPU 00000000:17:00.0\n    Product Name                          : NVIDIA H100 80GB HBM3\n    PCI\n        PCIe Generation\n            Max                           : 5\n            Current                       : 5\n        Link Width\n            Max                           : 16x\n            Current                       : 16x\n    FB Memory Usage\n        Total                             : 81559 MiB\n        Used                              : 68400 MiB\n        Free                              : 13159 MiB\n    Utilization\n        Gpu                               : 98 %\n        Memory                            : 84 %\n    ECC Errors\n        Volatile\n            SRAM Correctable              : 0\n            SRAM Uncorrectable            : 0\n            DRAM Correctable              : 0\n            DRAM Uncorrectable            : 0\n        Aggregate\n            SRAM Correctable              : 0\n            SRAM Uncorrectable            : 0\n            DRAM Correctable              : 12\n            DRAM Uncorrectable            : 0\n    Row Remapper\n        Correctable Error                 : 0\n        Uncorrectable Error               : 0\n        Pending                           : No\n        Remapping Failure Occurred        : No\n    Clocks Event Reasons\n        SW Power Cap                      : Not Active\n        HW Thermal Slowdown               : Not Active\n"
+  },
+  {
+    "fixture_id": "nsmi_02_vllm_kvcache_zero_util",
+    "source_doc_url": "https://denpex.com/tools/nvidia-smi-parser",
+    "source_type": "nvidia_smi_reference",
+    "title": "Idle vLLM server holding 94% VRAM KV-cache pool with 0% GPU-Util",
+    "expected_status": "warning",
+    "expected_flags": ["high_vram_zero_util"],
+    "raw_output": "GPU 00000000:18:00.0\n    Product Name                          : NVIDIA H100 80GB HBM3\n    PCI\n        PCIe Generation\n            Max                           : 5\n            Current                       : 5\n        Link Width\n            Max                           : 16x\n            Current                       : 16x\n    FB Memory Usage\n        Total                             : 81559 MiB\n        Used                              : 76665 MiB\n        Free                              : 4894 MiB\n    Utilization\n        Gpu                               : 0 %\n        Memory                            : 0 %\n    ECC Errors\n        Volatile\n            DRAM Correctable              : 0\n            DRAM Uncorrectable            : 0\n"
+  },
+  {
+    "fixture_id": "nsmi_03_csv_high_vram_zero_util",
+    "source_doc_url": "https://denpex.com/tools/nvidia-smi-parser",
+    "source_type": "nvidia_smi_reference",
+    "title": "CSV export showing 96% VRAM used at 0% compute utilization",
+    "expected_status": "warning",
+    "expected_flags": ["high_vram_zero_util"],
+    "raw_output": "index, pci.bus_id, utilization.gpu [%], memory.used [MiB], memory.total [MiB], ecc.errors.uncorrected.volatile.total\n0, 00000000:17:00.0, 0 %, 78200 MiB, 81559 MiB, 0\n"
+  },
+  {
+    "fixture_id": "nsmi_04_csv_healthy_a100",
+    "source_doc_url": "https://docs.nvidia.com/deploy/nvidia-smi/index.html",
+    "source_type": "nvidia_smi_reference",
+    "title": "Healthy A100 CSV output under steady training load",
+    "expected_status": "healthy",
+    "expected_flags": [],
+    "raw_output": "index, pci.bus_id, utilization.gpu [%], memory.used [MiB], memory.total [MiB], ecc.errors.uncorrected.volatile.total\n0, 00000000:41:00.0, 94 %, 61200 MiB, 81920 MiB, 0\n"
+  },
+  {
+    "fixture_id": "nsmi_05_uncorrectable_volatile_dram_ecc",
+    "source_doc_url": "https://docs.nvidia.com/deploy/xid-errors/",
+    "source_type": "nvidia_smi_reference",
+    "title": "Uncorrectable volatile DRAM ECC errors requiring drain and RMA review",
+    "expected_status": "critical_rma",
+    "expected_flags": ["uncorrectable_ecc"],
+    "raw_output": "GPU 00000000:47:00.0\n    Product Name                          : NVIDIA H100 PCIe\n    ECC Errors\n        Volatile\n            SRAM Correctable              : 0\n            SRAM Uncorrectable            : 0\n            DRAM Correctable              : 0\n            DRAM Uncorrectable            : 4\n"
+  },
+  {
+    "fixture_id": "nsmi_06_uncorrectable_aggregate_sram_ecc",
+    "source_doc_url": "https://docs.nvidia.com/deploy/xid-errors/",
+    "source_type": "nvidia_smi_reference",
+    "title": "Uncorrectable aggregate SRAM ECC errors logged on GPU",
+    "expected_status": "critical_rma",
+    "expected_flags": ["uncorrectable_ecc"],
+    "raw_output": "GPU 00000000:61:00.0\n    ECC Errors\n        Aggregate\n            SRAM Correctable              : 8\n            SRAM Uncorrectable            : 2\n            DRAM Correctable              : 0\n            DRAM Uncorrectable            : 0\n"
+  },
+  {
+    "fixture_id": "nsmi_07_row_remapping_failed",
+    "source_doc_url": "https://docs.nvidia.com/deploy/a100-gpu-mem-error-mgmt/index.html",
+    "source_type": "nvidia_smi_reference",
+    "title": "Row remapper failure flag set to Yes (spare bank exhaustion)",
+    "expected_status": "critical_rma",
+    "expected_flags": ["row_remapping_failed"],
+    "raw_output": "GPU 00000000:81:00.0\n    Row Remapper\n        Correctable Error                 : 2\n        Uncorrectable Error               : 8\n        Pending                           : No\n        Remapping Failure Occurred        : Yes\n"
+  },
+  {
+    "fixture_id": "nsmi_08_row_remapping_pending_sbe",
+    "source_doc_url": "https://docs.nvidia.com/deploy/a100-gpu-mem-error-mgmt/index.html",
+    "source_type": "nvidia_smi_reference",
+    "title": "Elevated correctable SBE count with row remapping pending reboot",
+    "expected_status": "warning",
+    "expected_flags": ["correctable_ecc_elevated", "row_remapping_pending"],
+    "raw_output": "GPU 00000000:91:00.0\n    ECC Errors\n        Volatile\n            DRAM Correctable              : 1480\n            DRAM Uncorrectable            : 0\n    Row Remapper\n        Pending                           : Yes\n        Remapping Failure Occurred        : No\n"
+  },
+  {
+    "fixture_id": "nsmi_09_pcie_width_downgrade",
+    "source_doc_url": "https://docs.nvidia.com/deploy/nvidia-smi/index.html",
+    "source_type": "nvidia_smi_reference",
+    "title": "PCIe link width trained down from 16x to 4x",
+    "expected_status": "warning",
+    "expected_flags": ["pcie_link_downgrade"],
+    "raw_output": "GPU 00000000:b1:00.0\n    PCI\n        PCIe Generation\n            Max                           : 5\n            Current                       : 5\n        Link Width\n            Max                           : 16x\n            Current                       : 4x\n"
+  },
+  {
+    "fixture_id": "nsmi_10_pcie_gen_downgrade",
+    "source_doc_url": "https://docs.nvidia.com/deploy/nvidia-smi/index.html",
+    "source_type": "nvidia_smi_reference",
+    "title": "PCIe link generation downgraded from Gen5 to Gen2",
+    "expected_status": "warning",
+    "expected_flags": ["pcie_link_downgrade"],
+    "raw_output": "GPU 00000000:c1:00.0\n    PCI\n        PCIe Generation\n            Max                           : 5\n            Current                       : 2\n        Link Width\n            Max                           : 16x\n            Current                       : 16x\n"
+  },
+  {
+    "fixture_id": "nsmi_11_hw_thermal_slowdown",
+    "source_doc_url": "https://docs.nvidia.com/deploy/nvidia-smi/index.html",
+    "source_type": "nvidia_smi_reference",
+    "title": "Active hardware thermal slowdown throttling GPU clocks",
+    "expected_status": "warning",
+    "expected_flags": ["thermal_or_power_throttle"],
+    "raw_output": "GPU 00000000:d1:00.0\n    Clocks Event Reasons\n        HW Thermal Slowdown               : Active\n        SW Power Cap                      : Not Active\n"
+  },
+  {
+    "fixture_id": "nsmi_12_gpu_lost_on_bus",
+    "source_doc_url": "https://docs.nvidia.com/deploy/xid-errors/",
+    "source_type": "nvidia_smi_reference",
+    "title": "Unable to determine device handle after GPU fell off PCIe bus",
+    "expected_status": "critical_rma",
+    "expected_flags": ["gpu_lost_on_bus"],
+    "raw_output": "Unable to determine the device handle for GPU0000:84:00.0: Unknown Error\n"
+  }
+]

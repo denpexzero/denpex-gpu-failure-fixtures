@@ -1,0 +1,202 @@
+[
+  {
+    "fixture_id": "xid_01_13_illegal_inst",
+    "source_doc_url": "https://docs.nvidia.com/deploy/xid-errors/",
+    "source_type": "nvidia_xid_reference",
+    "title": "Xid 13 Graphics Engine Exception followed by Xid 45 teardown",
+    "expected_primary_xid": 13,
+    "expected_class": "software",
+    "expected_rma_candidate": false,
+    "raw_log": "[10421.118204] NVRM: Xid (PCI:0000:17:00): 13, pid=41203, name=python3, Graphics Exception: ESR 0x405840=0x82040000\n[10421.124911] NVRM: Xid (PCI:0000:17:00): 45, pid=41203, name=python3, Ch 00000010"
+  },
+  {
+    "fixture_id": "xid_02_31_mmu_fault",
+    "source_doc_url": "https://docs.nvidia.com/deploy/xid-errors/",
+    "source_type": "nvidia_xid_reference",
+    "title": "Xid 31 MMU page fault followed by Xid 45 cleanup",
+    "expected_primary_xid": 31,
+    "expected_class": "software",
+    "expected_rma_candidate": false,
+    "raw_log": "[5820.440120] NVRM: Xid (PCI:0000:41:00): 31, pid=8841, name=pt_main_thread, Ch 00000008, intr 00000000. Faulting Address 0x00007f8200000000\n[5820.445001] NVRM: Xid (PCI:0000:41:00): 45, pid=8841, name=pt_main_thread, Ch 00000008"
+  },
+  {
+    "fixture_id": "xid_03_32_pushbuffer",
+    "source_doc_url": "https://docs.nvidia.com/deploy/xid-errors/",
+    "source_type": "nvidia_xid_reference",
+    "title": "Xid 32 invalid or corrupted push buffer stream",
+    "expected_primary_xid": 32,
+    "expected_class": "either",
+    "expected_rma_candidate": false,
+    "raw_log": "[90211.771204] NVRM: Xid (PCI:0000:81:00): 32, pid=19204, name=vllm, Channel ID 00000014 intr0 00040000"
+  },
+  {
+    "fixture_id": "xid_04_38_firmware",
+    "source_doc_url": "https://docs.nvidia.com/deploy/xid-errors/",
+    "source_type": "nvidia_xid_reference",
+    "title": "Xid 38 driver firmware error",
+    "expected_primary_xid": 38,
+    "expected_class": "driver",
+    "expected_rma_candidate": false,
+    "raw_log": "[1430.002914] NVRM: Xid (PCI:0000:01:00): 38, pid=2210, name=nvidia-persistd"
+  },
+  {
+    "fixture_id": "xid_05_43_alone",
+    "source_doc_url": "https://docs.nvidia.com/deploy/xid-errors/",
+    "source_type": "nvidia_xid_reference",
+    "title": "Xid 43 GPU stopped processing without preceding Xid",
+    "expected_primary_xid": 43,
+    "expected_class": "software",
+    "expected_rma_candidate": false,
+    "raw_log": "[7103.551290] NVRM: Xid (PCI:0000:25:00): 43, pid=33102, name=train.py, Ch 00000004"
+  },
+  {
+    "fixture_id": "xid_06_45_alone",
+    "source_doc_url": "https://docs.nvidia.com/deploy/xid-errors/",
+    "source_type": "nvidia_xid_reference",
+    "title": "Xid 45 preemptive cleanup logged on user SIGKILL",
+    "expected_primary_xid": 45,
+    "expected_class": "software",
+    "expected_rma_candidate": false,
+    "raw_log": "[8812.104511] NVRM: Xid (PCI:0000:c1:00): 45, pid=14920, name=python3, Ch 0000000c"
+  },
+  {
+    "fixture_id": "xid_07_48_dbe_with_45",
+    "source_doc_url": "https://docs.nvidia.com/deploy/xid-errors/",
+    "source_type": "nvidia_xid_reference",
+    "title": "Xid 48 Double Bit ECC Error with downstream Xid 45",
+    "expected_primary_xid": 48,
+    "expected_class": "hardware",
+    "expected_rma_candidate": true,
+    "raw_log": "[34910.220141] NVRM: Xid (PCI:0000:47:00): 48, An uncorrectable double bit error (DBE) has been detected on GPU in the framebuffer at partition 1, subpartition 0.\n[34910.224810] NVRM: Xid (PCI:0000:47:00): 45, pid=9214, name=deepspeed, Ch 00000018"
+  },
+  {
+    "fixture_id": "xid_08_61_microcode",
+    "source_doc_url": "https://docs.nvidia.com/deploy/xid-errors/",
+    "source_type": "nvidia_xid_reference",
+    "title": "Xid 61 internal microcontroller breakpoint warning",
+    "expected_primary_xid": 61,
+    "expected_class": "driver",
+    "expected_rma_candidate": true,
+    "raw_log": "[44019.882310] NVRM: Xid (PCI:0000:85:00): 61, 0cec(3098) 00000000 00000000"
+  },
+  {
+    "fixture_id": "xid_09_62_halt",
+    "source_doc_url": "https://docs.nvidia.com/deploy/xid-errors/",
+    "source_type": "nvidia_xid_reference",
+    "title": "Xid 62 internal microcontroller halt",
+    "expected_primary_xid": 62,
+    "expected_class": "driver",
+    "expected_rma_candidate": false,
+    "raw_log": "[19204.510293] NVRM: Xid (PCI:0000:86:00): 62, 0cec(3104) 00000000 00000000"
+  },
+  {
+    "fixture_id": "xid_10_63_page_retire",
+    "source_doc_url": "https://docs.nvidia.com/deploy/xid-errors/",
+    "source_type": "nvidia_xid_reference",
+    "title": "Xid 63 single ECC page retirement or row remapping event",
+    "expected_primary_xid": 63,
+    "expected_class": "hardware",
+    "expected_rma_candidate": false,
+    "raw_log": "[60241.100921] NVRM: Xid (PCI:0000:18:00): 63, Dynamic Page Offlining: New page retired, reboot to activate (0x0000001a94000)."
+  },
+  {
+    "fixture_id": "xid_11_64_row_remap_fail",
+    "source_doc_url": "https://docs.nvidia.com/deploy/xid-errors/",
+    "source_type": "nvidia_xid_reference",
+    "title": "Xid 64 ECC page retirement or row remapper recording failure",
+    "expected_primary_xid": 64,
+    "expected_class": "hardware",
+    "expected_rma_candidate": true,
+    "raw_log": "[65110.902314] NVRM: Xid (PCI:0000:18:00): 64, Dynamic Page Offlining: Page retirement failed, no spare banks left."
+  },
+  {
+    "fixture_id": "xid_12_69_class_error",
+    "source_doc_url": "https://docs.nvidia.com/deploy/xid-errors/",
+    "source_type": "nvidia_xid_reference",
+    "title": "Xid 69 Graphics Engine class error",
+    "expected_primary_xid": 69,
+    "expected_class": "software",
+    "expected_rma_candidate": false,
+    "raw_log": "[12884.331029] NVRM: Xid (PCI:0000:05:00): 69, pid=6412, name=tritonserver, Class Error: ChId 0006, Class 0000c7c0, Offset 00000200, Data 00000001"
+  },
+  {
+    "fixture_id": "xid_13_74_nvlink",
+    "source_doc_url": "https://docs.nvidia.com/deploy/xid-errors/",
+    "source_type": "nvidia_xid_reference",
+    "title": "Xid 74 NVLink error followed by Xid 45 cleanup",
+    "expected_primary_xid": 74,
+    "expected_class": "hardware",
+    "expected_rma_candidate": true,
+    "raw_log": "[52811.440192] NVRM: Xid (PCI:0000:61:00): 74, pid=28401, name=nccl_allreduce, NVLink: fatal error detected on link 3(0x10000, 0x0, 0x0, 0x0, 0x0, 0x0)\n[52811.448001] NVRM: Xid (PCI:0000:61:00): 45, pid=28401, name=nccl_allreduce, Ch 00000020"
+  },
+  {
+    "fixture_id": "xid_14_79_pcie_aer",
+    "source_doc_url": "https://docs.nvidia.com/deploy/xid-errors/",
+    "source_type": "nvidia_xid_reference",
+    "title": "PCIe Bus Error AER followed by Xid 79 GPU fallen off the bus",
+    "expected_primary_xid": 79,
+    "expected_class": "hardware",
+    "expected_rma_candidate": true,
+    "raw_log": "[81204.110023] pcieport 0000:80:01.0: AER: Uncorrected (Fatal) error received: 0000:84:00.0\n[81204.112450] pcieport 0000:80:01.0: PCIe Bus Error: severity=Uncorrected (Fatal), type=Transaction Layer, (Requester ID)\n[81204.519204] NVRM: Xid (PCI:0000:84:00): 79, pid=11902, name=torch_dist, GPU has fallen off the bus."
+  },
+  {
+    "fixture_id": "xid_15_92_high_sbe",
+    "source_doc_url": "https://docs.nvidia.com/deploy/xid-errors/",
+    "source_type": "nvidia_xid_reference",
+    "title": "Xid 92 high single-bit ECC error rate",
+    "expected_primary_xid": 92,
+    "expected_class": "hardware",
+    "expected_rma_candidate": false,
+    "raw_log": "[99401.771920] NVRM: Xid (PCI:0000:d1:00): 92, High single-bit ECC error rate detected on GPU memory partition 2."
+  },
+  {
+    "fixture_id": "xid_16_94_contained_ecc",
+    "source_doc_url": "https://docs.nvidia.com/deploy/xid-errors/",
+    "source_type": "nvidia_xid_reference",
+    "title": "Xid 94 contained ECC error with Xid 43 context stop",
+    "expected_primary_xid": 94,
+    "expected_class": "hardware",
+    "expected_rma_candidate": true,
+    "raw_log": "[44901.102944] NVRM: Xid (PCI:0000:3b:00): 94, pid=39011, name=vllm_worker, Contained ECC error on TPC 4 SM 1\n[44901.104100] NVRM: Xid (PCI:0000:3b:00): 43, pid=39011, name=vllm_worker, Ch 0000000b"
+  },
+  {
+    "fixture_id": "xid_17_95_uncontained_ecc",
+    "source_doc_url": "https://docs.nvidia.com/deploy/xid-errors/",
+    "source_type": "nvidia_xid_reference",
+    "title": "Xid 95 uncontained ECC error with Xid 45 cleanup",
+    "expected_primary_xid": 95,
+    "expected_class": "hardware",
+    "expected_rma_candidate": true,
+    "raw_log": "[77214.009182] NVRM: Xid (PCI:0000:e2:00): 95, Uncontained ECC error detected across GPC 1; resetting compute channels.\n[77214.015004] NVRM: Xid (PCI:0000:e2:00): 45, pid=18824, name=megatron, Ch 00000012"
+  },
+  {
+    "fixture_id": "xid_18_119_gsp_rpc",
+    "source_doc_url": "https://docs.nvidia.com/deploy/xid-errors/",
+    "source_type": "nvidia_xid_reference",
+    "title": "Xid 119 GSP RPC timeout",
+    "expected_primary_xid": 119,
+    "expected_class": "driver",
+    "expected_rma_candidate": false,
+    "raw_log": "[31904.662011] NVRM: Xid (PCI:0000:52:00): 119, Timeout waiting for RPC from GSP! Expected function 76 (SET_REGISTRY) (0x20 0x0)."
+  },
+  {
+    "fixture_id": "xid_19_120_gsp_error",
+    "source_doc_url": "https://docs.nvidia.com/deploy/xid-errors/",
+    "source_type": "nvidia_xid_reference",
+    "title": "Xid 120 GSP firmware error",
+    "expected_primary_xid": 120,
+    "expected_class": "driver",
+    "expected_rma_candidate": false,
+    "raw_log": "[22810.901244] NVRM: Xid (PCI:0000:09:00): 120, GSP Error: task_rm_init failed with status 0x0000ffff"
+  },
+  {
+    "fixture_id": "xid_20_149_netir_with_154",
+    "source_doc_url": "https://docs.nvidia.com/deploy/xid-errors/analyzing-xid-catalog.html",
+    "source_type": "nvidia_xid_reference",
+    "title": "Xid 149 Blackwell NETIR link-down followed by Xid 154 advisory",
+    "expected_primary_xid": 149,
+    "expected_class": "hardware",
+    "expected_rma_candidate": false,
+    "raw_log": "[115042.339011] NVRM: Xid (PCI:0000:1a:00): 149, NETIR_LINK_EVT subcode=0x0003 Link=7 RemoteLink=7 BER_THRESHOLD_EXCEEDED\n[115042.340120] NVRM: Xid (PCI:0000:1a:00): 154, GPU Recovery Action Assessment: Drain and Reset GPU"
+  }
+]

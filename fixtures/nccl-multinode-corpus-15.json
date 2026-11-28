@@ -1,0 +1,152 @@
+[
+  {
+    "fixture_id": "nccl_01_cuda_ima_cascade",
+    "source_doc_url": "https://pytorch.org/docs/stable/distributed.html",
+    "source_type": "pytorch_distributed_reference",
+    "title": "Rank 3 CUDA illegal memory access triggering 7-rank watchdog timeout",
+    "expected_primary_kind": "cuda",
+    "expected_initiating_rank": 3,
+    "expected_timeout_ranks": [0, 1, 2, 4, 5, 6, 7],
+    "raw_log": "[rank 3] [node1:12345] CUDA error: an illegal memory access was encountered\n[rank 0] [node0:11111] Watchdog caught collective operation timeout: WorkNCCL(OpType=ALLREDUCE, Timeout(ms)=600000)\n[rank 1] [node0:11112] Watchdog caught collective operation timeout: WorkNCCL(OpType=ALLREDUCE, Timeout(ms)=600000)\n[rank 2] [node0:11113] Watchdog caught collective operation timeout: WorkNCCL(OpType=ALLREDUCE, Timeout(ms)=600000)\n[rank 4] [node1:12346] Watchdog caught collective operation timeout: WorkNCCL(OpType=ALLREDUCE, Timeout(ms)=600000)\n[rank 5] [node1:12347] Watchdog caught collective operation timeout: WorkNCCL(OpType=ALLREDUCE, Timeout(ms)=600000)\n[rank 6] [node1:12348] Watchdog caught collective operation timeout: WorkNCCL(OpType=ALLREDUCE, Timeout(ms)=600000)\n[rank 7] [node1:12349] Watchdog caught collective operation timeout: WorkNCCL(OpType=ALLREDUCE, Timeout(ms)=600000)\ntorch.distributed.elastic.multiprocessing.errors.ChildFailedError: Global rank 3 on node1 failed with exit code 1"
+  },
+  {
+    "fixture_id": "nccl_02_host_oom_cascade",
+    "source_doc_url": "https://pytorch.org/docs/stable/distributed.html",
+    "source_type": "slurm_cgroup_reference",
+    "title": "Host cgroup OOM kill on rank 5 while ranks 0..3 time out",
+    "expected_primary_kind": "host-oom",
+    "expected_initiating_rank": 5,
+    "expected_timeout_ranks": [0, 1, 2, 3],
+    "raw_log": "[rank 0] [gpu-01:2100] Watchdog caught collective operation timeout: WorkNCCL(OpType=ALLGATHER, Timeout(ms)=600000)\n[rank 1] [gpu-01:2101] Watchdog caught collective operation timeout: WorkNCCL(OpType=ALLGATHER, Timeout(ms)=600000)\n[rank 5] [gpu-02:3105] Out of memory: Killed process 3105 (python3) total-vm:512000kB\n[rank 2] [gpu-01:2102] Watchdog caught collective operation timeout: WorkNCCL(OpType=ALLGATHER, Timeout(ms)=600000)\n[rank 3] [gpu-01:2103] Watchdog caught collective operation timeout: WorkNCCL(OpType=ALLGATHER, Timeout(ms)=600000)"
+  },
+  {
+    "fixture_id": "nccl_03_cuda_oom_rank2",
+    "source_doc_url": "https://pytorch.org/docs/stable/notes/cuda.html",
+    "source_type": "pytorch_distributed_reference",
+    "title": "CUDA OutOfMemoryError on rank 2 causing collective timeout on ranks 0, 1, 3",
+    "expected_primary_kind": "cuda",
+    "expected_initiating_rank": 2,
+    "expected_timeout_ranks": [0, 1, 3],
+    "raw_log": "[rank 0] [hgx-0:4001] Watchdog caught collective operation timeout: WorkNCCL(OpType=REDUCE_SCATTER)\n[rank 2] [hgx-0:4003] torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.25 GiB\n[rank 1] [hgx-0:4002] Watchdog caught collective operation timeout: WorkNCCL(OpType=REDUCE_SCATTER)\n[rank 3] [hgx-0:4004] Watchdog caught collective operation timeout: WorkNCCL(OpType=REDUCE_SCATTER)"
+  },
+  {
+    "fixture_id": "nccl_04_device_assert_rank7",
+    "source_doc_url": "https://pytorch.org/docs/stable/distributed.html",
+    "source_type": "pytorch_distributed_reference",
+    "title": "Device-side assert on rank 7 stranding ranks 0..6 in all-reduce",
+    "expected_primary_kind": "cuda",
+    "expected_initiating_rank": 7,
+    "expected_timeout_ranks": [0, 1, 2, 3, 4, 5, 6],
+    "raw_log": "[rank 7] [node2:8807] RuntimeError: CUDA error: device-side assert triggered\n[rank 0] [node1:8800] Watchdog caught collective operation timeout: WorkNCCL(OpType=ALLREDUCE)\n[rank 1] [node1:8801] Watchdog caught collective operation timeout: WorkNCCL(OpType=ALLREDUCE)\n[rank 2] [node1:8802] Watchdog caught collective operation timeout: WorkNCCL(OpType=ALLREDUCE)\n[rank 3] [node1:8803] Watchdog caught collective operation timeout: WorkNCCL(OpType=ALLREDUCE)\n[rank 4] [node2:8804] Watchdog caught collective operation timeout: WorkNCCL(OpType=ALLREDUCE)\n[rank 5] [node2:8805] Watchdog caught collective operation timeout: WorkNCCL(OpType=ALLREDUCE)\n[rank 6] [node2:8806] Watchdog caught collective operation timeout: WorkNCCL(OpType=ALLREDUCE)"
+  },
+  {
+    "fixture_id": "nccl_05_duplicate_gpu_rank1",
+    "source_doc_url": "https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/troubleshooting.html",
+    "source_type": "nccl_reference",
+    "title": "Duplicate GPU detected on rank 1 from wrong LOCAL_RANK mapping",
+    "expected_primary_kind": "duplicate-gpu",
+    "expected_initiating_rank": 1,
+    "expected_timeout_ranks": [],
+    "raw_log": "[rank 1] [node0:5012] NCCL WARN Duplicate GPU detected : rank 1 and rank 0 both on CUDA device 0000:17:00.0\n[rank 1] [node0:5012] ncclInvalidUsage: This usually reflects invalid usage of NCCL library\n[rank 0] [node0:5011] NCCL INFO Call to ncclCommInitRankConfig failed"
+  },
+  {
+    "fixture_id": "nccl_06_socket_ifname_missing",
+    "source_doc_url": "https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/env.html",
+    "source_type": "nccl_reference",
+    "title": "Bootstrap no socket interface found on rank 0",
+    "expected_primary_kind": "socket-interface",
+    "expected_initiating_rank": 0,
+    "expected_timeout_ranks": [],
+    "raw_log": "[rank 0] [node0:1900] NCCL WARN Bootstrap : no socket interface found\n[rank 0] [node0:1900] ncclSystemError: System call (e.g. socket, malloc) or external library call failed or closed prematurely."
+  },
+  {
+    "fixture_id": "nccl_07_connect_refused",
+    "source_doc_url": "https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/troubleshooting.html",
+    "source_type": "nccl_reference",
+    "title": "Bootstrap connection refused on rank 4",
+    "expected_primary_kind": "connect-refused",
+    "expected_initiating_rank": 4,
+    "expected_timeout_ranks": [],
+    "raw_log": "[rank 4] [node1:6104] NCCL WARN Call to connect returned Connection refused\n[rank 4] [node1:6104] ncclSystemError: System call failed during bootstrap initialization"
+  },
+  {
+    "fixture_id": "nccl_08_ib_completion_error",
+    "source_doc_url": "https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/env.html",
+    "source_type": "nccl_reference",
+    "title": "InfiniBand NET/IB completion error on rank 6 cascading into timeouts",
+    "expected_primary_kind": "ib-completion",
+    "expected_initiating_rank": 6,
+    "expected_timeout_ranks": [0, 1, 2, 3, 4, 5],
+    "raw_log": "[rank 6] [node1:7106] NCCL WARN NET/IB : Got completion from peer 10.0.4.12<45812> with error 12, vendor err 81\n[rank 0] [node0:7100] Watchdog caught collective operation timeout: WorkNCCL(OpType=ALLREDUCE)\n[rank 1] [node0:7101] Watchdog caught collective operation timeout: WorkNCCL(OpType=ALLREDUCE)\n[rank 2] [node0:7102] Watchdog caught collective operation timeout: WorkNCCL(OpType=ALLREDUCE)\n[rank 3] [node0:7103] Watchdog caught collective operation timeout: WorkNCCL(OpType=ALLREDUCE)\n[rank 4] [node1:7104] Watchdog caught collective operation timeout: WorkNCCL(OpType=ALLREDUCE)\n[rank 5] [node1:7105] Watchdog caught collective operation timeout: WorkNCCL(OpType=ALLREDUCE)"
+  },
+  {
+    "fixture_id": "nccl_09_ibv_poll_cq_error",
+    "source_doc_url": "https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/troubleshooting.html",
+    "source_type": "nccl_reference",
+    "title": "RDMA ibv_poll_cq error on rank 12 stranding ranks 8..11",
+    "expected_primary_kind": "ib-completion",
+    "expected_initiating_rank": 12,
+    "expected_timeout_ranks": [8, 9, 10, 11],
+    "raw_log": "[rank 12] [node3:9012] NCCL WARN NET/IB: ibv_poll_cq failed with error 5 (Input/output error)\n[rank 8] [node2:9008] Watchdog caught collective operation timeout: WorkNCCL(OpType=BROADCAST)\n[rank 9] [node2:9009] Watchdog caught collective operation timeout: WorkNCCL(OpType=BROADCAST)\n[rank 10] [node2:9010] Watchdog caught collective operation timeout: WorkNCCL(OpType=BROADCAST)\n[rank 11] [node2:9011] Watchdog caught collective operation timeout: WorkNCCL(OpType=BROADCAST)"
+  },
+  {
+    "fixture_id": "nccl_10_blackwell_p2p_cumem",
+    "source_doc_url": "https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/troubleshooting.html",
+    "source_type": "nccl_reference",
+    "title": "Blackwell MNNVL cuMemImportFromShareableHandle P2P failure on rank 1",
+    "expected_primary_kind": "blackwell-p2p",
+    "expected_initiating_rank": 1,
+    "expected_timeout_ranks": [0, 2, 3],
+    "raw_log": "[rank 1] [b200-n01:3301] NCCL WARN Cuda failure 'operation not supported' at cuMemImportFromShareableHandle\n[rank 0] [b200-n01:3300] Watchdog caught collective operation timeout: WorkNCCL(OpType=ALLREDUCE)\n[rank 2] [b200-n01:3302] Watchdog caught collective operation timeout: WorkNCCL(OpType=ALLREDUCE)\n[rank 3] [b200-n01:3303] Watchdog caught collective operation timeout: WorkNCCL(OpType=ALLREDUCE)"
+  },
+  {
+    "fixture_id": "nccl_11_torchrun_hidden_rank2",
+    "source_doc_url": "https://pytorch.org/docs/stable/elastic/errors.html",
+    "source_type": "pytorch_distributed_reference",
+    "title": "torchrun ChildFailedError masking earlier rank 2 CUDA failure after victim timeouts",
+    "expected_primary_kind": "cuda",
+    "expected_initiating_rank": 2,
+    "expected_timeout_ranks": [0, 1, 3],
+    "raw_log": "[rank 0] [worker0:400] Watchdog caught collective operation timeout: WorkNCCL(OpType=ALLREDUCE)\n[rank 1] [worker0:401] Watchdog caught collective operation timeout: WorkNCCL(OpType=ALLREDUCE)\n[rank 3] [worker0:403] Watchdog caught collective operation timeout: WorkNCCL(OpType=ALLREDUCE)\n[rank 2] [worker0:402] RuntimeError: CUDA error: invalid configuration argument\ntorch.distributed.elastic.multiprocessing.errors.ChildFailedError: Global rank 2 on worker0 failed with exit code 1"
+  },
+  {
+    "fixture_id": "nccl_12_unhandled_system_only",
+    "source_doc_url": "https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/troubleshooting.html",
+    "source_type": "nccl_reference",
+    "title": "Unhandled NCCL system error captured without underlying errno line",
+    "expected_primary_kind": "unhandled-system",
+    "expected_initiating_rank": 3,
+    "expected_timeout_ranks": [],
+    "raw_log": "[rank 3] [node1:9103] torch.distributed.DistBackendError: NCCL error: unhandled system error, NCCL version 2.21.5\ntorch.distributed.elastic.multiprocessing.errors.ChildFailedError: train.py FAILED"
+  },
+  {
+    "fixture_id": "nccl_13_watchdog_only",
+    "source_doc_url": "https://pytorch.org/docs/stable/distributed.html",
+    "source_type": "pytorch_distributed_reference",
+    "title": "Watchdog collective timeouts captured without missing rank stderr",
+    "expected_primary_kind": "watchdog-timeout",
+    "expected_initiating_rank": 0,
+    "expected_timeout_ranks": [0, 1, 2],
+    "raw_log": "[rank 0] [node0:101] Watchdog caught collective operation timeout: WorkNCCL(OpType=ALLREDUCE)\n[rank 1] [node0:102] Watchdog caught collective operation timeout: WorkNCCL(OpType=ALLREDUCE)\n[rank 2] [node0:103] Watchdog caught collective operation timeout: WorkNCCL(OpType=ALLREDUCE)"
+  },
+  {
+    "fixture_id": "nccl_14_slurm_oom_kill_rank14",
+    "source_doc_url": "https://slurm.schedmd.com/cgroup.conf.html",
+    "source_type": "slurm_cgroup_reference",
+    "title": "Slurm slurmstepd oom-kill on rank 14 followed by peer timeouts",
+    "expected_primary_kind": "host-oom",
+    "expected_initiating_rank": 14,
+    "expected_timeout_ranks": [8, 9, 10],
+    "raw_log": "[rank 8] [node4:5108] Watchdog caught collective operation timeout: WorkNCCL(OpType=ALLREDUCE)\n[rank 9] [node4:5109] Watchdog caught collective operation timeout: WorkNCCL(OpType=ALLREDUCE)\n[rank 10] [node4:5110] Watchdog caught collective operation timeout: WorkNCCL(OpType=ALLREDUCE)\n[rank 14] [node5:5114] slurmstepd: error: Detected 1 oom-kill event(s) in StepId=98124.0 cgroup"
+  },
+  {
+    "fixture_id": "nccl_15_ifname_mismatch_rank8",
+    "source_doc_url": "https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/env.html",
+    "source_type": "nccl_reference",
+    "title": "NCCL_SOCKET_IFNAME not found inside container on rank 8",
+    "expected_primary_kind": "socket-interface",
+    "expected_initiating_rank": 8,
+    "expected_timeout_ranks": [],
+    "raw_log": "[rank 8] [pod-8:208] NCCL WARN NCCL_SOCKET_IFNAME=ens5f0 not found in container network namespace\n[rank 8] [pod-8:208] ncclInvalidUsage: Bootstrap socket interface initialization failed"
+  }
+]
